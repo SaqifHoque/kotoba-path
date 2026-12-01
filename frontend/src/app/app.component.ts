@@ -94,17 +94,17 @@ export class AppComponent implements OnInit, OnDestroy {
     this.lastSessionView='mistake-practice';this.navigate('mistake-practice');
   }
   startChapterReviews(): void {
-    this.typedReviewReturn='reviews';
     const progress = this.chapterProgress.snapshot();
     if (!progress) return;
     this.reviews.begin(20,{label:this.chapterProgress.chapter.title,subjectIds:progress.subjectIds});
     if (!this.reviews.allowed) return;
+    this.typedReviewReturn='reviews';
     this.lastSessionView = 'typed-review'; this.navigate('typed-review');
   }
   startTypedReviews(limit = 20): void {
-    this.typedReviewReturn='reviews';
     this.reviews.begin(limit);
     if (!this.reviews.allowed) return;
+    this.typedReviewReturn='reviews';
     this.lastSessionView = 'typed-review'; this.navigate('typed-review');
   }
   startQueueReviews(): void {

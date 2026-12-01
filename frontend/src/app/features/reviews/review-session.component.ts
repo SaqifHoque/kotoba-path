@@ -15,6 +15,7 @@ import { ReviewSessionService } from './review-session.service';
 export class ReviewSessionComponent {
   @Input() returnTarget='Review';
   @Output() leave = new EventEmitter<void>();
+  @Output() reviewsHome = new EventEmitter<void>();
   @Output() practiseMistakes = new EventEmitter<void>();
   @Output() explore = new EventEmitter<string>();
   @ViewChild('answer') private answer?: ElementRef<HTMLInputElement>;
