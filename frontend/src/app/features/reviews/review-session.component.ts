@@ -1,3 +1,6 @@
+import { KanaInputDirective } from '../../shared/kana-input/kana-input.directive';
+import { KanaInputHelpComponent } from '../../shared/kana-input/kana-input-help.component';
+import { KanaInputService } from '../../shared/kana-input/kana-input.service';
 import { StudyQuestsComponent } from '../quests/study-quests.component';
 import { WordAudioComponent } from '../audio/word-audio.component';
 import { CommonModule } from '@angular/common';
@@ -7,7 +10,7 @@ import { STAGES } from '../forge/forge-engine';
 import { REVIEW_BATCH_SIZES } from './review-session';
 import { ReviewSessionService } from './review-session.service';
 
-@Component({selector: 'app-review-session', standalone: true, imports: [StudyQuestsComponent, CommonModule, FormsModule, WordAudioComponent],
+@Component({selector: 'app-review-session', standalone: true, imports: [KanaInputDirective, KanaInputHelpComponent, StudyQuestsComponent, CommonModule, FormsModule, WordAudioComponent],
   templateUrl: './review-session.component.html', styleUrls: ['./review-session.component.scss']})
 export class ReviewSessionComponent {
   @Output() leave = new EventEmitter<void>();
@@ -18,7 +21,7 @@ export class ReviewSessionComponent {
   @ViewChild('summaryHeading') private summaryHeading?: ElementRef<HTMLElement>;
   readonly stages = STAGES;
   readonly batchSizes = REVIEW_BATCH_SIZES;
-  constructor(public readonly review: ReviewSessionService) {}
+  constructor(public readonly kana: KanaInputService, public readonly review: ReviewSessionService) {}
   get note(): string { const id = this.review.question?.subject.id; return id ? this.review.sync.state.value.forge.records[id]?.note ?? '' : ''; }
   get nextDue(): number | null {
     const times = Object.entries(this.review.sync.state.value.forge.records).filter(([id])=>this.review.includesSubject(id)).flatMap(([,record]) => [record.meaning, record.reading])
