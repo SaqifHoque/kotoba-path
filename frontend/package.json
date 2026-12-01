@@ -48,6 +48,7 @@
     "@angular/router": "^17.3.12",
     "rxjs": "~7.8.1",
     "tslib": "^2.6.2",
+    "wanakana": "5.3.1",
     "zone.js": "~0.14.4"
   },
   "devDependencies": {
