@@ -17,4 +17,5 @@ JLPT bands shown by this application are clearly marked estimates derived from t
 Reading-input conversion uses WanaKana 5.3.1 by its contributors, distributed under
 the MIT License. Source and API: <https://github.com/WaniKani/WanaKana> and
 <https://wanakana.com/>. The package includes its copyright and license notice in
-`node_modules/wanakana/LICENSE`; bundling retains the dependency's license notices.
+`node_modules/wanakana/LICENSE`. Builds publish that complete notice at
+`licenses/wanakana/LICENSE` alongside the app.

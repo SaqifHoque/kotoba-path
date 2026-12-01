@@ -26,8 +26,8 @@ export class KanaInputDirective implements ControlValueAccessor {
   private update(final = false): void {
     const input=this.element.nativeElement;
     if(input.disabled||input.readOnly)return;
-    if(this.appKanaInput) {
-      const edit=kanaEdit(input.value,input.selectionStart??input.value.length,input.selectionEnd??input.value.length,final);
+    if(this.appKanaInput&&final) {
+      const edit=kanaEdit(input.value,input.selectionStart??input.value.length,input.selectionEnd??input.value.length);
       if(edit.text!==input.value) {
         const direction=input.selectionDirection??'none';
         input.value=edit.text;input.setSelectionRange(edit.start,edit.end,direction);

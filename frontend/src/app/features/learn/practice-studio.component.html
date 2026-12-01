@@ -17,7 +17,7 @@
       <h3 lang="ja">{{prompt}}</h3>
       <form *ngIf="e.kind==='reading' && !checked" (ngSubmit)="check()">
         <app-kana-input-help helpId="vocabulary-kana-help"></app-kana-input-help>
-        <label>Your reading <input [appKanaInput]="kana.enabled" aria-describedby="vocabulary-kana-help" name="reading" lang="ja" [(ngModel)]="answer" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label>Your reading <input [appKanaInput]="kana.enabled" aria-describedby="vocabulary-kana-help" name="reading" lang="ja" [(ngModel)]="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
         <button type="submit" [disabled]="!answer.trim()">Check reading</button>
         <button type="button" (click)="answer=''; check()">I don’t know</button>
       </form>

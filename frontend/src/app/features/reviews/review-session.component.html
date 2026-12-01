@@ -26,7 +26,7 @@
         <p class="skill" [class.reading]="q.skill==='reading'">{{q.skill==='meaning'?'Meaning · answer in English':'Reading · answer in kana'}}</p>
         <form *ngIf="!review.feedback||review.feedback.status==='retry'" (ngSubmit)="check()">
           <app-kana-input-help *ngIf="q.skill==='reading'" helpId="review-kana-help"></app-kana-input-help>
-          <label for="review-answer">{{q.skill==='meaning'?'Meaning in English':'Reading in hiragana or katakana'}}</label><input [appKanaInput]="q.skill==='reading'&&kana.enabled" #answer id="review-answer" name="review-answer" [(ngModel)]="review.draft" [disabled]="!review.allowed" [attr.lang]="q.skill==='reading'?'ja':'en'" [attr.aria-describedby]="(q.skill==='reading'?'review-kana-help ':'')+(review.feedback?'review-feedback':'')" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <label for="review-answer">{{q.skill==='meaning'?'Meaning in English':'Reading in hiragana or katakana'}}</label><input [appKanaInput]="q.skill==='reading'&&kana.enabled" #answer id="review-answer" name="review-answer" [(ngModel)]="review.draft" [disabled]="!review.allowed" [attr.lang]="q.skill==='reading'?'ja':'en'" [attr.aria-describedby]="(q.skill==='reading'?'review-kana-help ':'')+(review.feedback?'review-feedback':'')" maxlength="200" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
           <button class="primary" type="submit" [disabled]="!review.draft.trim()||!review.allowed">Check answer</button><button type="button" [disabled]="!review.allowed" (click)="check(true)">I don’t know</button>
         </form>
         <div *ngIf="review.feedback as feedback" id="review-feedback" role="status" aria-live="polite">
