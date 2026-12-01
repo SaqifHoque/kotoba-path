@@ -1,4 +1,4 @@
-<p class="note" *ngIf="review.scope">Review scope: {{review.scope.label}} · Due chapter subjects only.</p>
+<p class="note" *ngIf="review.scope">Review scope: {{review.scope.label}} · Due selected subjects and skills only.</p>
 <header><span class="eyebrow">Strengthen recall</span><h1>Meaning &amp; reading review</h1><p>One question at a time. Meaning and reading have separate review dates.</p></header>
 <ng-container *ngIf="review.allowed&&review.batch as batch; else setup">
   <ng-container *ngIf="review.summary as summary">
@@ -16,7 +16,7 @@
       <app-study-quests (reviews)="leave.emit()"></app-study-quests>
       <label for="next-review-size">Questions in the next batch</label><select id="next-review-size" [(ngModel)]="review.limit"><option *ngFor="let size of batchSizes" [ngValue]="size">Up to {{size}} questions</option></select>
       <button type="button" class="primary" [disabled]="!review.canStart" (click)="begin()">Start next batch</button>
-      <button type="button" (click)="leave.emit()">Return to Review</button>
+      <button type="button" (click)="leave.emit()">Return to {{returnTarget}}</button>
     </section>
     <ng-template #active>
       <p class="position">{{summary.answered}} answered · {{summary.skipped}} skipped · {{summary.total}} questions in this batch</p><progress [value]="batch.outcomes.length" [max]="summary.total" aria-label="Review batch progress"></progress>
@@ -35,9 +35,9 @@
           <button *ngIf="feedback.status!=='retry'" type="button" class="primary" [disabled]="!review.allowed" (click)="next()">Continue</button>
         </div>
       </section>
-      <div class="session-actions"><button type="button" (click)="leave.emit()">Pause &amp; return to Review</button><button type="button" [disabled]="!review.allowed" (click)="finish()">Finish for now</button></div>
+      <div class="session-actions"><button type="button" (click)="leave.emit()">Pause &amp; return to {{returnTarget}}</button><button type="button" [disabled]="!review.allowed" (click)="finish()">Finish for now</button></div>
       <p class="note">Pause keeps this batch in the tab. Reloading closes the batch; already recorded answers stay saved and remaining questions stay due.</p>
     </ng-template>
   </ng-container>
 </ng-container>
-<ng-template #setup><p *ngIf="!review.canStart" role="status">Wait for your saved progress to load.</p><ng-container *ngIf="review.canStart"><label for="review-size">Questions in a batch</label><select id="review-size" [(ngModel)]="review.limit"><option *ngFor="let size of batchSizes" [ngValue]="size">Up to {{size}} questions</option></select><button type="button" class="primary" (click)="begin()">Start due reviews</button></ng-container><button type="button" (click)="leave.emit()">Return to Review</button></ng-template>
+<ng-template #setup><p *ngIf="!review.canStart" role="status">Wait for your saved progress to load.</p><ng-container *ngIf="review.canStart"><label for="review-size">Questions in a batch</label><select id="review-size" [(ngModel)]="review.limit"><option *ngFor="let size of batchSizes" [ngValue]="size">Up to {{size}} questions</option></select><button type="button" class="primary" (click)="begin()">Start due reviews</button></ng-container><button type="button" (click)="leave.emit()">Return to {{returnTarget}}</button></ng-template>
