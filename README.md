@@ -155,3 +155,5 @@ Find repeated meaning/reading misses through Review’s [Trouble spots](docs/tro
 Study [similar-looking kanji side by side](docs/kanji-comparison.md), with separate meanings, readings, related words and personal memory aids.
 
 Reading answers support optional [romaji-to-kana conversion](docs/kana-input.md), with native Japanese input and unchanged grading.
+
+Inspect due and upcoming typed questions in the [review queue preview](docs/review-queue.md), then start a subject/skill-scoped batch of due work.
