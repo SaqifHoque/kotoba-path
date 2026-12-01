@@ -30,8 +30,9 @@
             <blockquote *ngIf="word as item"><p lang="ja">{{item.sentence.text}}</p><p lang="ja">{{item.sentence.reading}}</p><p>{{item.sentence.meaning}}</p><p class="note">{{item.sentence.note}}</p></blockquote>
           </ng-container>
           <form *ngIf="step.kind==='check'" (ngSubmit)="lesson.check()">
+            <app-kana-input-help *ngIf="step.skill==='reading'&&!lesson.feedback" helpId="guided-kana-help"></app-kana-input-help>
             <label for="guided-answer">{{step.skill==='meaning'?'Meaning in English':'Reading in hiragana or katakana'}}</label>
-            <input #answer id="guided-answer" name="guided-answer" [(ngModel)]="lesson.draft" [readonly]="!!lesson.feedback" [disabled]="!lesson.allowed" autocomplete="off" autocapitalize="off" spellcheck="false" [attr.lang]="step.skill==='reading'?'ja':null" [attr.aria-describedby]="lesson.feedback?'guided-feedback':null">
+            <input [appKanaInput]="step.skill==='reading'&&kana.enabled" #answer id="guided-answer" name="guided-answer" [(ngModel)]="lesson.draft" [readonly]="!!lesson.feedback" [disabled]="!lesson.allowed" autocomplete="off" autocapitalize="off" spellcheck="false" [attr.lang]="step.skill==='reading'?'ja':null" [attr.aria-describedby]="(step.skill==='reading'&&!lesson.feedback?'guided-kana-help ':'')+(lesson.feedback?'guided-feedback':'')">
             <button *ngIf="!lesson.feedback" type="submit" [disabled]="!lesson.draft.trim()||!lesson.allowed">Check answer</button>
           </form>
           <div *ngIf="lesson.feedback as feedback" id="guided-feedback" role="status" aria-live="polite">

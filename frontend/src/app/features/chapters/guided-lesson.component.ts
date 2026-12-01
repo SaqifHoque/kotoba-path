@@ -1,3 +1,6 @@
+import { KanaInputDirective } from '../../shared/kana-input/kana-input.directive';
+import { KanaInputHelpComponent } from '../../shared/kana-input/kana-input-help.component';
+import { KanaInputService } from '../../shared/kana-input/kana-input.service';
 import { ChapterProgressComponent } from './chapter-progress.component';
 import { WordAudioComponent } from '../audio/word-audio.component';
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild } from '@angular/core';
@@ -7,7 +10,7 @@ import { KanjiCard } from '../learn/kanji-curriculum';
 import { validateChapter } from './chapter';
 import { GuidedLessonService } from './guided-lesson.service';
 
-@Component({selector: 'app-guided-lesson', standalone: true, imports: [CommonModule, FormsModule, WordAudioComponent, ChapterProgressComponent],
+@Component({selector: 'app-guided-lesson', standalone: true, imports: [KanaInputDirective, KanaInputHelpComponent, CommonModule, FormsModule, WordAudioComponent, ChapterProgressComponent],
   templateUrl: './guided-lesson.component.html', styleUrls: ['./guided-lesson.component.scss']})
 export class GuidedLessonComponent implements OnChanges, OnDestroy {
   @Input() cards: KanjiCard[] = [];
@@ -21,7 +24,7 @@ export class GuidedLessonComponent implements OnChanges, OnDestroy {
   available = false;
   moving = false;
   private timer?: ReturnType<typeof setTimeout>;
-  constructor(public readonly lesson: GuidedLessonService) {}
+  constructor(public readonly kana: KanaInputService, public readonly lesson: GuidedLessonService) {}
   ngOnChanges(): void {
     try { validateChapter(this.lesson.chapter, this.cards); this.available = true; this.lesson.restore(); }
     catch { this.available = false; }
