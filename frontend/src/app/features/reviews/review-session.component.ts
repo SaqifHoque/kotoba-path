@@ -24,7 +24,8 @@ export class ReviewSessionComponent {
   constructor(public readonly kana: KanaInputService, public readonly review: ReviewSessionService) {}
   get note(): string { const id = this.review.question?.subject.id; return id ? this.review.sync.state.value.forge.records[id]?.note ?? '' : ''; }
   get nextDue(): number | null {
-    const times = Object.entries(this.review.sync.state.value.forge.records).filter(([id])=>this.review.includesSubject(id)).flatMap(([,record]) => [record.meaning, record.reading])
+    const times = Object.entries(this.review.sync.state.value.forge.records).filter(([id])=>this.review.includesSubject(id))
+      .flatMap(([,record]) => (['meaning','reading'] as const).filter(skill=>this.review.includesSkill(skill)).map(skill=>record[skill]))
       .filter(track => track && track.due !== null && track.due > Date.now()).map(track => track!.due!);
     return times.length ? Math.min(...times) : null;
   }
