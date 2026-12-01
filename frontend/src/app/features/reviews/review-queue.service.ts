@@ -37,6 +37,8 @@ export class ReviewQueueService {
       items:this.cached.matched.slice(0,this.limit)};
   }
   scopeForBatch(): ReviewScope | null {
+    if(!this.ready||this.owner!==this.account.account.id)return null;
+    this.cached=undefined;this.notice='';
     const view=this.snapshot();
     if(!view)return null;
     if(!(REVIEW_BATCH_SIZES as readonly number[]).includes(this.batchSize)||!view.due){
