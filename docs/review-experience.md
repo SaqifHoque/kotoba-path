@@ -125,3 +125,5 @@ See [explorer memory aids](explorer-memory-aids.md) for editing personal notes a
 See [focused mistake practice](mistake-practice.md) for retrying missed questions without changing scheduled results or review history.
 
 Reading fields offer [optional romaji-to-kana input](kana-input.md). Conversion happens on leaving the field or pressing Enter; the existing kana checker and scoring rules remain in place.
+
+The [typed queue preview](review-queue.md) lets learners inspect upcoming schedules and select due questions by item type and skill without changing dates.

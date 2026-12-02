@@ -1,0 +1,36 @@
+<section class="review-queue">
+  <header><span class="eyebrow">Know what is ready, see what comes next</span><h1 #title tabindex="-1">Typed review queue</h1>
+    <p>Inspect your saved meaning and reading schedules. Previewing does not score an answer or change a review date.</p>
+    <button type="button" (click)="leave.emit()">Return to Review</button>
+  </header>
+  <ng-container *ngIf="queue.snapshot(now) as list; else loading">
+    <form class="filters" (submit)="$event.preventDefault()" aria-label="Filter typed review queue">
+      <label for="queue-query">Find a subject</label><input id="queue-query" name="query" [(ngModel)]="queue.filters.query" (ngModelChange)="queue.changed()" placeholder="Character, meaning or kana reading" maxlength="200">
+      <div class="filter-options">
+        <div><label for="queue-kind">Item type</label><select id="queue-kind" name="kind" [(ngModel)]="queue.filters.kind" (ngModelChange)="queue.changed()"><option value="all">All items</option><option value="kanji">Kanji</option><option value="vocabulary">Words</option><option value="radical">Dictionary radicals</option></select></div>
+        <div><label for="queue-skill">Skill</label><select id="queue-skill" name="skill" [(ngModel)]="queue.filters.skill" (ngModelChange)="queue.changed()"><option value="all">Meaning and reading</option><option value="meaning">Meaning</option><option value="reading">Reading</option></select></div>
+        <div><label for="queue-timing">Schedule window</label><select id="queue-timing" name="timing" [(ngModel)]="queue.filters.timing" (ngModelChange)="queue.changed()"><option value="due">Due now</option><option value="day">Due now and next 24 hours</option><option value="all">All scheduled</option></select></div>
+      </div><button type="button" (click)="queue.clearFilters()">Clear filters</button>
+    </form>
+    <p role="status">{{list.matched}} matching questions · {{list.due}} due now · {{list.upcoming}} upcoming. {{list.total}} active typed questions in your saved schedule.</p>
+    <section class="start-batch" aria-label="Start selected due reviews">
+      <h2>Review what is due</h2><label for="queue-size">Maximum questions in a new batch</label><select id="queue-size" [(ngModel)]="queue.batchSize"><option [ngValue]="10">10 questions</option><option [ngValue]="20">20 questions</option><option [ngValue]="40">40 questions</option></select>
+      <p>The new batch takes up to {{queue.batchSize}} matching due questions, oldest first. Future questions stay scheduled for later.</p>
+      <button type="button" [disabled]="!list.due" (click)="start.emit()">Start a new matching batch</button>
+      <p *ngIf="!list.due">No matching questions are due now. Preview upcoming work or change your filters.</p>
+      <p class="note">Starting a new batch replaces any typed-review batch already open in this tab. Checked answers stay saved; unanswered questions remain due.</p>
+    </section>
+    <p *ngIf="queue.notice" role="status">{{queue.notice}}</p>
+    <p class="note">Meaning and reading count separately. Burned skills are excluded. Dates use this device’s time zone and refresh about every ten seconds. This preview shows shapes, skills and schedules; opening an item in the explorer shows its learning support.</p>
+    <section *ngIf="!list.total" class="empty"><h2>No typed reviews scheduled yet</h2><p>Introduce subjects through the typed course or guided chapter to start their review clocks.</p></section>
+    <section *ngIf="list.total&&!list.matched" class="empty"><h2>No questions match these filters</h2><p>Try another item type, skill or schedule window.</p><button type="button" (click)="queue.clearFilters()">Show due questions</button></section>
+    <ol class="items" aria-label="Scheduled typed questions">
+      <li *ngFor="let item of list.items;trackBy:track" [id]="'queue-'+track(0,item)" tabindex="-1">
+        <h2><img *ngIf="item.subject.image; else glyph" [src]="'assets/radicals/'+item.subject.image" alt="Radical shape"><ng-template #glyph><span lang="ja">{{item.subject.text}}</span></ng-template> · {{item.skill==='meaning'?'Meaning':'Reading'}}</h2>
+        <p>{{kind(item)}} · {{stages[item.track.stage]}}</p><p><strong>{{item.due?'Due now':'Upcoming'}}</strong> · {{item.track.due | date:'medium'}}</p>
+        <button type="button" (click)="open(item)">Explore item {{item.subject.text}}</button>
+      </li>
+    </ol><button type="button" *ngIf="list.items.length<list.matched" (click)="queue.limit=queue.limit+20">Show 20 more questions</button>
+  </ng-container>
+  <ng-template #loading><p role="status">Restoring your learning progress…</p></ng-template>
+</section>
