@@ -19,8 +19,9 @@
       <p *ngIf="reading.attempt?.support?.includes('meaning') || disclosed">{{card.meaning}}</p>
       <ng-container *ngIf="card.target as target">
         <form *ngIf="!reading.attempt?.reading" (ngSubmit)="check()">
+          <app-kana-input-help helpId="sentence-kana-help"></app-kana-input-help>
           <label for="sentence-reading">Read {{target.text}} as it appears in this sentence (kana)</label>
-          <input id="sentence-reading" name="reading" lang="ja" autocomplete="off" spellcheck="false" [(ngModel)]="reading.draft">
+          <input [appKanaInput]="kana.enabled" aria-describedby="sentence-kana-help" id="sentence-reading" name="reading" lang="ja" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" [(ngModel)]="reading.draft">
           <div class="actions"><button type="submit" [disabled]="!reading.draft.trim()">Check word reading</button>
           <button type="button" (click)="check(true)">Reveal reading</button></div>
           <p *ngIf="reading.feedback" role="status">{{reading.feedback.message}}</p>

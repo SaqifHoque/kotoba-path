@@ -97,3 +97,5 @@ Backend source and schema are unchanged; backend tests remain in CI. The local
 API flow used the backend artifact verified with the preceding quests feature.
 
 See [focused mistake practice](mistake-practice.md) for retrying missed questions without changing scheduled results or review history.
+
+The [typed queue preview](review-queue.md) lets learners inspect upcoming schedules and select due questions by item type and skill without changing dates.

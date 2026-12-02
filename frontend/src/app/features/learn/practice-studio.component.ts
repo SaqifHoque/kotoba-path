@@ -1,3 +1,6 @@
+import { KanaInputDirective } from '../../shared/kana-input/kana-input.directive';
+import { KanaInputHelpComponent } from '../../shared/kana-input/kana-input-help.component';
+import { KanaInputService } from '../../shared/kana-input/kana-input.service';
 import { WordAudioComponent } from '../audio/word-audio.component';
 import { checkReading } from './answer-checker';
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
@@ -10,7 +13,7 @@ import { Band } from './proficiency';
 import { StudySyncService } from './study-sync.service';
 import { recallAttempt, ReviewAttempt } from './review-history';
 
-@Component({selector: 'app-practice-studio', standalone: true, imports: [CommonModule, FormsModule, WordAudioComponent],
+@Component({selector: 'app-practice-studio', standalone: true, imports: [KanaInputDirective, KanaInputHelpComponent, CommonModule, FormsModule, WordAudioComponent],
   templateUrl: './practice-studio.component.html', styleUrls: ['./practice-studio.component.scss']})
 export class PracticeStudioComponent implements OnChanges, OnDestroy {
   @Input() cards: KanjiCard[] = [];
@@ -26,7 +29,7 @@ export class PracticeStudioComponent implements OnChanges, OnDestroy {
   feedback = ''; answer = ''; checked = false; correct = false; message = ''; warning = '';
   private key = 'kotoba-vocabulary-reviews-v1';
   private subscription?: Subscription;
-  constructor(public sync: StudySyncService) {}
+  constructor(public readonly kana: KanaInputService, public sync: StudySyncService) {}
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['cards']) {
       this.words = buildVocabulary(this.cards);

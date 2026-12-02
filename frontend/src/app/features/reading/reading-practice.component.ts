@@ -1,3 +1,6 @@
+import { KanaInputDirective } from '../../shared/kana-input/kana-input.directive';
+import { KanaInputHelpComponent } from '../../shared/kana-input/kana-input-help.component';
+import { KanaInputService } from '../../shared/kana-input/kana-input.service';
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, EventEmitter, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -5,7 +8,7 @@ import { WordAudioComponent } from '../audio/word-audio.component';
 import { WordAudioService } from '../audio/word-audio.service';
 import { ReadingPracticeService } from './reading-practice.service';
 
-@Component({selector:'app-reading-practice',standalone:true,imports:[CommonModule,FormsModule,WordAudioComponent],
+@Component({selector:'app-reading-practice',standalone:true,imports:[KanaInputDirective,KanaInputHelpComponent,CommonModule,FormsModule,WordAudioComponent],
   templateUrl:'./reading-practice.component.html',styleUrls:['./reading-practice.component.scss']})
 export class ReadingPracticeComponent {
   @Output() leave = new EventEmitter<void>();
@@ -13,7 +16,7 @@ export class ReadingPracticeComponent {
   @ViewChild('heading') heading?: ElementRef<HTMLElement>;
   @ViewChildren('feedback') feedback?: QueryList<ElementRef<HTMLElement>>;
   @ViewChild('grammar') grammar?: ElementRef<HTMLDetailsElement>;
-  constructor(public readonly reading: ReadingPracticeService, private readonly audio: WordAudioService) {}
+  constructor(public readonly kana: KanaInputService, public readonly reading: ReadingPracticeService, private readonly audio: WordAudioService) {}
   get parts() {
     const c = this.reading.card;
     if (!c?.target) return null;
