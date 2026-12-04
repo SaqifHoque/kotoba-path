@@ -157,3 +157,5 @@ Study [similar-looking kanji side by side](docs/kanji-comparison.md), with separ
 Reading answers support optional [romaji-to-kana conversion](docs/kana-input.md), with native Japanese input and unchanged grading.
 
 Inspect due and upcoming typed questions in the [review queue preview](docs/review-queue.md), then start a subject/skill-scoped batch of due work.
+
+Inspect each item’s [study record](docs/subject-study-record.md) in the explorer: separate meaning/reading stages, dates, saved checks and an exact-subject queue link.

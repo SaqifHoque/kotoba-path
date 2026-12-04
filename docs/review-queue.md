@@ -104,3 +104,5 @@ shortcuts still opened all review queues; import cleared filters and sessions.
 390px Chrome verified 20/30 pagination, skill filtering before a ten-question limit,
 honest early finish without writes, reload reset and no horizontal overflow.
 Empty-profile and device-only demo previews also passed, with no runtime errors.
+
+The explorer’s [subject study record](subject-study-record.md) shows independent skill evidence and opens an exact-subject queue, keeping identically written kanji and words separate.
