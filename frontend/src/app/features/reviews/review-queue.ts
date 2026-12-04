@@ -1,6 +1,7 @@
 import { ForgeState, Question, Skill, Subject, Track, skills } from '../forge/forge-engine';
 
 export interface QueueFilters {
+  subjectId?: string;
   query: string;
   kind: 'all' | Subject['kind'];
   skill: 'all' | Skill;
@@ -26,6 +27,7 @@ export function reviewQueue(subjects: readonly Subject[], forge: ForgeState, now
 export function queueMatches(items: readonly QueueItem[], filters: QueueFilters, now: number): QueueItem[] {
   const tokens=normalize(filters.query).trim().split(/\s+/).filter(Boolean);
   return items.filter(item=>{
+    if(filters.subjectId&&item.subject.id!==filters.subjectId)return false;
     if(filters.kind!=='all'&&item.subject.kind!==filters.kind)return false;
     if(filters.skill!=='all'&&item.skill!==filters.skill)return false;
     if(filters.timing==='due'&&!item.due)return false;
