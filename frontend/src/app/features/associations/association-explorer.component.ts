@@ -1,3 +1,4 @@
+import { SubjectStudyRecordComponent } from './subject-study-record.component';
 import { KanjiComparisonService } from './kanji-comparison.service';
 import { PersonalMemoryEditorComponent } from '../memory/personal-memory-editor.component';
 import { WordAudioComponent } from '../audio/word-audio.component';
@@ -10,12 +11,13 @@ import { STARTER_CHAPTER } from '../chapters/starter-chapter';
 import { AssociationDetails, AssociationIndex, buildAssociationIndex } from './association-index';
 import { AssociationMatches, AssociationSearch, associationSearch } from './association-search';
 
-@Component({selector: 'app-association-explorer', standalone: true, imports: [CommonModule, FormsModule, WordAudioComponent, PersonalMemoryEditorComponent],
+@Component({selector: 'app-association-explorer', standalone: true, imports: [SubjectStudyRecordComponent, CommonModule, FormsModule, WordAudioComponent, PersonalMemoryEditorComponent],
   templateUrl: './association-explorer.component.html', styleUrls: ['./association-explorer.component.scss']})
 export class AssociationExplorerComponent implements OnChanges {
   @Input() subjects: Subject[] = [];
   @Input() subjectId = 'k:休';
   @Input() returnLabel = 'Return to Library';
+  @Output() schedule = new EventEmitter<string>();
   @Output() compare = new EventEmitter<string>();
   @Output() selected = new EventEmitter<string>();
   @Output() leave = new EventEmitter<void>();

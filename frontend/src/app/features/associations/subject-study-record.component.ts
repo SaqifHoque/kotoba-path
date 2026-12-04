@@ -12,6 +12,6 @@ export class SubjectStudyRecordComponent implements OnInit,OnDestroy {
   private timer?: ReturnType<typeof setInterval>;
   constructor(public readonly record: SubjectStudyRecordService) {}
   ngOnInit(): void { this.timer=setInterval(()=>this.now=Date.now(),10000); }
-  track(_index: number,track: StudyTrack): string { return track.skill; }
+  trackSkill(_index: number,track: StudyTrack): string { return track.skill; }
   ngOnDestroy(): void { if(this.timer)clearInterval(this.timer); }
 }

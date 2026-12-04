@@ -7,7 +7,7 @@
       <p *ngIf="view.due; else noneDue">{{view.due}} {{view.due===1?'skill is':'skills are'}} due now.</p>
       <ng-template #noneDue><p>No skills are due now.</p></ng-template>
       <div class="tracks">
-        <article *ngFor="let track of view.tracks;trackBy:track" [attr.aria-label]="track.skill+' study record'">
+        <article *ngFor="let track of view.tracks;trackBy:trackSkill" [attr.aria-label]="track.skill+' study record'">
           <h4>{{track.skill==='meaning'?'Meaning':'Reading'}}</h4><p><strong>{{track.stage}}</strong></p>
           <p *ngIf="track.status==='burned'; else scheduled">Burned · No further scheduled review for this skill.</p>
           <ng-template #scheduled><p><strong>{{track.status==='due'?'Due now':'Upcoming'}}</strong> · {{track.due | date:'medium'}}</p></ng-template>

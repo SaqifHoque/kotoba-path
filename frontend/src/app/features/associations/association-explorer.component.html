@@ -26,6 +26,7 @@
         <p *ngIf="note" class="personal-note"><strong>Your memory note:</strong> {{note}}</p>
         <p *ngIf="synonyms.length"><strong>Your meaning synonyms:</strong> {{synonyms.join(' · ')}}</p>
         <button *ngIf="comparison.canCompare(d.subject.id)" type="button" (click)="compare.emit(d.subject.id)">Compare similar kanji</button>
+        <app-subject-study-record [subjectId]="d.subject.id" (schedule)="schedule.emit($event)"></app-subject-study-record>
         <app-personal-memory-editor [subjectId]="d.subject.id"></app-personal-memory-editor>
       </article>
       <section *ngIf="d.subject.kind==='kanji'" aria-labelledby="components-title">
