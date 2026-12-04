@@ -1,0 +1,27 @@
+<section class="study-record" aria-label="Saved typed-course study record">
+  <h3>My study record</h3>
+  <ng-container *ngIf="record.snapshot(subjectId,now) as view; else unavailable">
+    <ng-container *ngIf="view.introduced; else notIntroduced">
+      <p *ngIf="view.lessonAt!==null">First introduced: {{view.lessonAt | date:'medium'}}.</p>
+      <p>{{view.reviews}} saved scheduled checks across this subject’s skills · {{view.correct}} correct · {{view.misses}} misses.</p>
+      <p *ngIf="view.due; else noneDue">{{view.due}} {{view.due===1?'skill is':'skills are'}} due now.</p>
+      <ng-template #noneDue><p>No skills are due now.</p></ng-template>
+      <div class="tracks">
+        <article *ngFor="let track of view.tracks;trackBy:track" [attr.aria-label]="track.skill+' study record'">
+          <h4>{{track.skill==='meaning'?'Meaning':'Reading'}}</h4><p><strong>{{track.stage}}</strong></p>
+          <p *ngIf="track.status==='burned'; else scheduled">Burned · No further scheduled review for this skill.</p>
+          <ng-template #scheduled><p><strong>{{track.status==='due'?'Due now':'Upcoming'}}</strong> · {{track.due | date:'medium'}}</p></ng-template>
+          <p>{{track.correct}} correct / {{track.reviews}} scheduled checks · {{track.misses}} misses.</p>
+          <p *ngIf="track.reviews; else noChecks">{{track.correct/track.reviews | percent:'1.0-1'}} correct across saved checks.</p>
+          <ng-template #noChecks><p>No scheduled checks recorded for this skill yet.</p></ng-template>
+        </article>
+      </div>
+      <p *ngIf="!view.subject.readings.length" class="note">This subject has a meaning track only.</p>
+      <button type="button" (click)="schedule.emit(view.subject.id)">View this subject’s queue</button>
+    </ng-container>
+    <ng-template #notIntroduced><p>Not introduced in the typed course. Its review clocks have not started.</p><p>Introduce it through a guided lesson or the typed course when it is available. Browsing this record does not introduce or unlock it.</p></ng-template>
+    <p class="note">These are saved lifetime typed-course counters, including imported progress. Percentages are rounded. They are separate from reading-path ratings, recent history and retention predictions. Extra practice does not add to these counters.</p>
+    <p class="note">Due status refreshes about every ten seconds. Dates use this device’s time zone. Browsing leaves stages, dates and history unchanged.</p>
+  </ng-container>
+  <ng-template #unavailable><p role="status">{{record.ready?'Choose an available catalog item to see its study record.':'Restoring your learning progress…'}}</p></ng-template>
+</section>
