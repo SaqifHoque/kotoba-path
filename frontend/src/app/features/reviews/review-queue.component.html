@@ -4,7 +4,7 @@
     <button type="button" (click)="leave.emit()">Return to Review</button>
   </header>
   <ng-container *ngIf="queue.snapshot(now) as list; else loading">
-    <section *ngIf="list.subject as subject" class="subject-focus" aria-label="Selected subject"><p>Showing only <strong lang="ja">{{subject.text}}</strong>. Other queue filters still apply.</p><button type="button" (click)="queue.clearSubject()">Show all subjects</button></section>
+    <section *ngIf="list.subject as subject" class="subject-focus" aria-label="Selected subject"><p>Showing only <strong lang="ja">{{subject.text}}</strong> · {{subject.kind==='vocabulary'?'Word':subject.kind==='radical'?'Dictionary radical':'Kanji'}}. Other queue filters still apply.</p><button type="button" (click)="queue.clearSubject()">Show all subjects</button></section>
     <form class="filters" (submit)="$event.preventDefault()" aria-label="Filter typed review queue">
       <label for="queue-query">Find a subject</label><input id="queue-query" name="query" [(ngModel)]="queue.filters.query" (ngModelChange)="queue.changed()" placeholder="Character, meaning or kana reading" maxlength="200">
       <div class="filter-options">
