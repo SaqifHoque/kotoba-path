@@ -25,6 +25,7 @@
         <p *ngIf="note" class="personal-note"><strong>Your memory note:</strong> {{note}}</p>
         <p *ngIf="synonyms.length"><strong>Your meaning synonyms:</strong> {{synonyms.join(' · ')}}</p>
         <button *ngIf="comparison.canCompare(d.subject.id)" type="button" (click)="compare.emit(d.subject.id)">Compare similar kanji</button>
+        <section *ngIf="sentences.available(d.subject.id)"><button type="button" (click)="sentence.emit(d.subject.id)">Practise this word in a sentence</button><p class="note">Opening a different word replaces any word-sentence round already open in this tab.</p></section>
         <app-subject-study-record [subjectId]="d.subject.id" (schedule)="schedule.emit($event)"></app-subject-study-record>
         <app-personal-memory-editor [subjectId]="d.subject.id"></app-personal-memory-editor>
       </article>

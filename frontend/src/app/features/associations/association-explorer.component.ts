@@ -1,3 +1,4 @@
+import { WordSentenceService } from '../reading/word-sentence.service';
 import { SubjectStudyRecordComponent } from './subject-study-record.component';
 import { KanjiComparisonService } from './kanji-comparison.service';
 import { PersonalMemoryEditorComponent } from '../memory/personal-memory-editor.component';
@@ -17,6 +18,7 @@ export class AssociationExplorerComponent implements OnChanges {
   @Input() subjects: Subject[] = [];
   @Input() subjectId = 'k:休';
   @Input() returnLabel = 'Return to Library';
+  @Output() sentence = new EventEmitter<string>();
   @Output() schedule = new EventEmitter<string>();
   @Output() compare = new EventEmitter<string>();
   @Output() selected = new EventEmitter<string>();
@@ -32,7 +34,7 @@ export class AssociationExplorerComponent implements OnChanges {
   private history: string[] = [];
   private index?: AssociationIndex;
   private search?: AssociationSearch;
-  constructor(public readonly comparison: KanjiComparisonService, private readonly sync: StudySyncService) {}
+  constructor(public readonly sentences: WordSentenceService, public readonly comparison: KanjiComparisonService, private readonly sync: StudySyncService) {}
   ngOnChanges(changes: SimpleChanges): void {
     try {
       if (changes['subjects']) {

@@ -31,6 +31,7 @@
     </div></section><section><h2>Trouble spots</h2><p>Find repeated misses by meaning or reading, strengthen memory links, and try a small practice round.</p><button type="button" (click)="open.emit('trouble-spots')">Find trouble spots</button></section><button type="button" (click)="open.emit('history')">View review history →</button>
   </ng-container>
   <ng-container *ngIf="section==='library'">
+    <section><h2>Words in sentences</h2><p>Practise whole-word readings in authored examples, with optional reading and meaning help.</p><button type="button" (click)="wordSentences.emit()">Open word-in-sentence practice</button></section>
     <section><h2>My memory aids</h2><p>Find your saved personal notes and accepted meaning synonyms.</p><button type="button" (click)="open.emit('memory-library')">Open my memory aids</button></section>
     <section><h2>Similar-looking kanji</h2><p>Compare shapes, meanings and words side by side, with your own memory notes.</p><button type="button" (click)="compare.emit()">Compare similar kanji</button></section>
     <div class="cards">
