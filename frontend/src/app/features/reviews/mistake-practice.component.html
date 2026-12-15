@@ -22,8 +22,9 @@
         <h2><img *ngIf="q.subject.image; else glyph" [src]="'assets/radicals/'+q.subject.image" alt="Radical shape"><ng-template #glyph><span lang="ja">{{q.subject.text}}</span></ng-template></h2>
         <p class="skill">{{q.skill==='meaning'?'Meaning · answer in English':'Reading · answer in kana'}}</p>
         <form *ngIf="!practice.result" (ngSubmit)="check()">
+          <app-kana-input-help *ngIf="q.skill==='reading'" helpId="mistake-kana-help"></app-kana-input-help>
           <label for="mistake-answer">{{q.skill==='meaning'?'Practice meaning in English':'Practice reading in hiragana or katakana'}}</label>
-          <input #answer id="mistake-answer" name="mistake-answer" [(ngModel)]="practice.draft" autocomplete="off" spellcheck="false" maxlength="200" [attr.lang]="q.skill==='reading'?'ja':'en'">
+          <input [appKanaInput]="q.skill==='reading'&&kana.enabled" [attr.aria-describedby]="q.skill==='reading'?'mistake-kana-help':null" #answer id="mistake-answer" name="mistake-answer" [(ngModel)]="practice.draft" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" [attr.lang]="q.skill==='reading'?'ja':'en'">
           <div class="actions"><button type="submit" [disabled]="!practice.draft.trim()">Check practice answer</button>
             <button type="button" (click)="check(true)">Reveal practice answer</button></div>
           <p *ngIf="practice.feedback" role="status">{{practice.feedback.message}}</p>

@@ -1,3 +1,6 @@
+import { KanaInputDirective } from '../../shared/kana-input/kana-input.directive';
+import { KanaInputHelpComponent } from '../../shared/kana-input/kana-input-help.component';
+import { KanaInputService } from '../../shared/kana-input/kana-input.service';
 import { WordAudioComponent } from '../audio/word-audio.component';
 import { OpenSession } from '../study/study-overview';
 import { acceptedMeanings, checkAnswer } from '../learn/answer-checker';
@@ -12,7 +15,7 @@ import { ReviewAttempt } from '../learn/review-history';
 import { StudySyncService } from '../learn/study-sync.service';
 import { Subject, Skill, Question, ForgeState, STAGES, canLearn, contrasts, dueQuestions, emptyForge, learn, lessonAllowance, mastery, skills, weakSubjects } from './forge-engine';
 
-@Component({selector:'app-forge',standalone:true,imports:[CommonModule,FormsModule, WordAudioComponent],templateUrl:'./forge.component.html',styleUrls:['./forge.component.scss']})
+@Component({selector:'app-forge',standalone:true,imports:[KanaInputDirective,KanaInputHelpComponent,CommonModule,FormsModule, WordAudioComponent],templateUrl:'./forge.component.html',styleUrls:['./forge.component.scss']})
 export class ForgeComponent implements OnInit, OnChanges, OnDestroy {
   @Output() reviewRequested = new EventEmitter<void>();
   @Input() launch:StudyLaunch|null=null; @Output() launched=new EventEmitter<number>(); private lastLaunch=0;
@@ -22,7 +25,7 @@ export class ForgeComponent implements OnInit, OnChanges, OnDestroy {
   stageNames=STAGES; selectedKind:'all'|'radical'|'kanji'|'vocabulary'='all'; page=1;
   private subscription?:Subscription; private loadingSubscription?:Subscription; private timer?:ReturnType<typeof setInterval>;
   private destroyed=false;
-  constructor(private catalog:StudyCatalogService,public sync:StudySyncService){}
+  constructor(public readonly kana: KanaInputService, private catalog:StudyCatalogService,public sync:StudySyncService){}
   ngOnInit():void{this.load();this.timer=setInterval(()=>this.now=Date.now(),10000);}
   load():void{
     this.loading=true;this.error='';

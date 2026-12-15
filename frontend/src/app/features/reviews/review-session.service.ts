@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AccountService } from '../account/account.service';
 import { StudySyncService } from '../learn/study-sync.service';
+import { Skill } from '../forge/forge-engine';
 import { ReviewBatch, ReviewFeedback, ReviewScope, ScoredReview, createReviewBatch, finishReview, nextReview, reviewSummary, submitReview } from './review-session';
 
 /** Session UI stays in this tab; each scored answer uses the existing durable progress/history path. */
@@ -23,17 +24,18 @@ export class ReviewSessionService {
     return outcome?.kind === 'scored' ? outcome : undefined;
   }
   get openSession() {
-    return this.allowed && this.batch && !this.complete ? {view: 'typed-review' as const, label: this.scope ? 'chapter review' : 'typed review',
+    return this.allowed && this.batch && !this.complete ? {view: 'typed-review' as const, label: this.scope ? 'selected typed review' : 'typed review',
       remaining: this.batch.tickets.length - this.batch.cursor, review: true} : null;
   }
   begin(limit = this.limit, scope?: ReviewScope): void {
     if (!this.canStart) return;
-    const batch = createReviewBatch(this.sync.forgeSubjects, this.sync.state.value.forge, limit, Date.now(), scope?.subjectIds);
-    this.scope = scope ? {label:scope.label, subjectIds:[...scope.subjectIds]} : undefined;
+    const batch = createReviewBatch(this.sync.forgeSubjects, this.sync.state.value.forge, limit, Date.now(), scope?.subjectIds,scope?.skills);
+    this.scope = scope ? {label:scope.label, subjectIds:[...scope.subjectIds],...(scope.skills?{skills:[...scope.skills]}:{})} : undefined;
     this.owner = this.account.account.id; this.limit = limit; this.batch = batch; this.feedback = undefined; this.draft = '';
   }
   restart(limit = this.limit): void { if (this.allowed) this.begin(limit,this.scope); else if (this.canStart) this.begin(limit); }
   includesSubject(id: string): boolean { return !this.scope || this.scope.subjectIds.includes(id); }
+  includesSkill(skill: Skill): boolean { return !this.scope?.skills || this.scope.skills.includes(skill); }
   check(dontKnow = false): void {
     if (!this.allowed || !this.batch || (this.feedback && this.feedback.status !== 'retry') || (!dontKnow && !this.draft.trim())) return;
     const result = submitReview(this.batch, this.sync.forgeSubjects, this.sync.state.value.forge, dontKnow ? '' : this.draft);

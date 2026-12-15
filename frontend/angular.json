@@ -3,7 +3,7 @@
   "version": 1,
   "projects": {"nihongo-trail": {"projectType": "application", "root": "", "sourceRoot": "src", "prefix": "app",
     "architect": {
-      "build": {"builder": "@angular-devkit/build-angular:application", "options": {"outputPath": "dist/nihongo-trail", "index": "src/index.html", "browser": "src/main.ts", "polyfills": ["zone.js"], "tsConfig": "tsconfig.app.json", "assets": ["src/assets"], "styles": ["src/styles.scss"]}, "configurations": {"production": {"outputHashing": "all", "budgets": [{"type":"initial","maximumWarning":"800kb","maximumError":"1mb"}]}, "development": {"optimization": false, "sourceMap": true}}, "defaultConfiguration": "production"},
+      "build": {"builder": "@angular-devkit/build-angular:application", "options": {"outputPath": "dist/nihongo-trail", "index": "src/index.html", "browser": "src/main.ts", "polyfills": ["zone.js"], "tsConfig": "tsconfig.app.json", "assets": ["src/assets", {"glob":"LICENSE","input":"node_modules/wanakana","output":"licenses/wanakana"}], "styles": ["src/styles.scss"]}, "configurations": {"production": {"outputHashing": "all", "budgets": [{"type":"initial","maximumWarning":"800kb","maximumError":"1mb"}]}, "development": {"optimization": false, "sourceMap": true}}, "defaultConfiguration": "production"},
       "serve": {"builder": "@angular-devkit/build-angular:dev-server", "options": {"proxyConfig": "proxy.conf.json"}, "configurations": {"production": {"buildTarget": "nihongo-trail:build:production"}, "development": {"buildTarget": "nihongo-trail:build:development"}}, "defaultConfiguration": "development"}
     }
   }}

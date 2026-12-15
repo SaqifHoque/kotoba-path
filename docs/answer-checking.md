@@ -25,3 +25,5 @@ The API merges preferences under the existing profile row lock and optimistic re
 Run `npm run test:engines` and `npm run build` from `frontend`, and `mvn verify` from `backend`. The answer suite covers exact acceptance, annotations, wrong-field retries, kana distinctions, personal meanings, backup compatibility, and deterministic removals. API tests cover validation, old clients, stale snapshots, account migration, and profile isolation.
 
 See [explorer memory aids](explorer-memory-aids.md) for editing personal notes and meaning synonyms, draft recovery and save-conflict boundaries.
+
+Reading fields offer [optional romaji-to-kana input](kana-input.md). Conversion happens on leaving the field or pressing Enter; the existing kana checker and scoring rules remain in place.
