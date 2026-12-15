@@ -19,7 +19,8 @@ export function wordSentences(subjects: readonly Subject[]): WordSentence[] {
   }
   const seen=new Set<string>();
   return subjects.flatMap(subject=>{
-    if(subject.kind!=='vocabulary'||seen.has(subject.id))return [];
+    // Single-character entries need separately authored sentence readings (the starter reader has those).
+    if(subject.kind!=='vocabulary'||[...subject.text].length<2||seen.has(subject.id))return [];
     seen.add(subject.id);
     const context=Object.hasOwn(WORD_CONTEXTS,subject.text)?WORD_CONTEXTS[subject.text]:undefined,alternatives=readings.get(subject.text);
     if(!context||alternatives?.size!==1)return [];
@@ -39,7 +40,8 @@ export function supportWordSentence(round: WordSentenceRound,kind: SentenceSuppo
 }
 export function submitWordSentence(round: WordSentenceRound,answer: string) {
   if(round.closed||round.result)return {round};
-  const feedback=checkReading(answer,[round.word.reading]);
+  const checked=checkReading(answer,[round.word.reading]);
+  const feedback=checked.status==='incorrect'&&!answer.trim()?{...checked,message:'Study this word reading, then try again when you are ready.'}:checked;
   if(feedback.status==='retry')return {round,feedback};
   return {round:{...round,result:{answer:feedback,supported:!!round.support.length}},feedback};
 }

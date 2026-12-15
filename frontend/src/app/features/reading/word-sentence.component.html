@@ -1,0 +1,43 @@
+<section class="word-sentence">
+  <header><span class="eyebrow">Connect a word to its sentence</span><h1>Word-in-sentence practice</h1>
+    <p>Read the highlighted whole word in an existing authored example. Extra practice keeps stages, review dates, saved history and quest credit unchanged.</p>
+    <button type="button" (click)="leave.emit()">Return to study</button>
+  </header>
+  <ng-container *ngIf="practice.snapshot() as list; else loading">
+    <p *ngIf="practice.notice" role="status">{{practice.notice}}</p>
+    <ng-container *ngIf="practice.round as round; else picker">
+      <article *ngIf="!round.closed; else complete" aria-label="Word sentence question">
+        <p class="sentence" lang="ja">{{round.word.before}}<mark>{{round.word.subject.text}}</mark>{{round.word.after}}</p>
+        <form *ngIf="!round.result" (ngSubmit)="check()">
+          <app-kana-input-help helpId="word-sentence-help"></app-kana-input-help>
+          <label for="word-sentence-answer">Read the highlighted word in kana</label>
+          <input #answer id="word-sentence-answer" name="sentence-answer" [(ngModel)]="practice.draft" [appKanaInput]="kana.enabled" aria-describedby="word-sentence-help" lang="ja" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200">
+          <div class="actions"><button type="submit" [disabled]="!practice.draft.trim()">Check word answer</button><button type="button" (click)="check(true)">Reveal word reading</button></div>
+          <p *ngIf="practice.feedback" role="status">{{practice.feedback.message}}</p>
+          <div class="actions" aria-label="Optional sentence support"><button type="button" (click)="practice.help('reading')" [disabled]="round.support.includes('reading')">Show word reading</button><button type="button" (click)="practice.help('translation')" [disabled]="round.support.includes('translation')">Show sentence meaning</button><button type="button" (click)="lookup()">Look up practice word</button></div>
+          <p *ngIf="round.support.includes('reading')">Whole-word reading: <span lang="ja">{{round.word.reading}}</span></p>
+          <p *ngIf="round.support.includes('translation')">{{round.word.translation}}</p>
+          <p *ngIf="round.support.length" class="note">Help has been opened in this round. The first checked result will keep that support flag.</p>
+        </form>
+        <section *ngIf="round.result as result">
+          <h2 #feedbackHeading tabindex="-1">{{result.answer.status==='correct'?'Correct word reading':'Study this word reading'}}</h2>
+          <p>{{result.answer.message}}</p><p>{{result.supported?'In-round help was opened before this answer.':'No in-round help was opened before this answer.'}}</p>
+          <p>Whole-word reading: <strong lang="ja">{{round.word.reading}}</strong> · {{round.word.subject.meaning}}</p><p>{{round.word.translation}}</p>
+          <app-word-audio [wordId]="round.word.subject.id" [text]="round.word.subject.text" [readings]="round.word.reading"></app-word-audio>
+          <button type="button" (click)="lookup()">Explore this word</button><button type="button" (click)="finish()">Finish word practice</button>
+        </section>
+        <div class="actions"><button type="button" (click)="leave.emit()">Pause word practice</button><button *ngIf="!round.result" type="button" (click)="finish()">Finish without answering</button></div>
+      </article>
+      <ng-template #complete><article *ngIf="practice.summary as summary" aria-label="Word sentence summary"><h2 #summaryHeading tabindex="-1">Word practice complete for now</h2><p>{{summary.answered}} answered · {{summary.correct}} correct · {{summary.supported}} answers with in-round help · {{summary.unanswered}} unanswered.</p><p>This round stays in the tab and closes on reload. Saved learning progress is unchanged.</p><div class="actions"><button type="button" (click)="restart()">Repeat this word sentence</button><button type="button" (click)="chooseAnother()">Choose another word</button><button type="button" (click)="leave.emit()">Return to study</button></div></article></ng-template>
+    </ng-container>
+    <ng-template #picker>
+      <section class="picker" aria-label="Choose a sentence word"><h2>Choose a word</h2><p>{{list.total}} eligible multi-character words have authored examples with a single catalog reading and no extra kanji outside the target. Words can be practised before introduction; this does not start their review clocks.</p>
+        <label for="sentence-query">Find a sentence word</label><input id="sentence-query" [(ngModel)]="practice.query" (ngModelChange)="practice.changed()" placeholder="Word, English meaning or kana" maxlength="200">
+        <p role="status">{{list.matched}} matching words.</p><p *ngIf="!list.total">No eligible word sentences are available in this catalog.</p><p *ngIf="list.total&&!list.matched">No words match your search.</p>
+        <ul><li *ngFor="let word of list.words;trackBy:track"><span lang="ja">{{word.subject.text}}</span><p>{{word.subject.meaning}}</p><button type="button" (click)="begin(word.subject.id)">Practise sentence with {{word.subject.text}}</button></li></ul>
+        <button *ngIf="list.words.length<list.matched" type="button" (click)="practice.limit=practice.limit+12">Show 12 more words</button>
+      </section>
+    </ng-template>
+  </ng-container>
+  <ng-template #loading><p role="status">Restoring your learning progress…</p></ng-template>
+</section>
