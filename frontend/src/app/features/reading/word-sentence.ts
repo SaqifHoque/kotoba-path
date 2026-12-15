@@ -11,7 +11,7 @@ export interface WordSentenceRound {
   closed: boolean;
 }
 /** Use authored examples only, with one target and one unambiguous catalog reading. */
-export function wordSentences(subjects: readonly Subject[]): WordSentence[] {
+export function wordSentences(subjects: readonly Subject[],contexts: Readonly<Record<string,readonly [string,string]>>=WORD_CONTEXTS): WordSentence[] {
   const readings=new Map<string,Set<string>>();
   for(const subject of subjects.filter(s=>s.kind==='vocabulary')){
     if(!readings.has(subject.text))readings.set(subject.text,new Set());
@@ -22,7 +22,7 @@ export function wordSentences(subjects: readonly Subject[]): WordSentence[] {
     // Single-character entries need separately authored sentence readings (the starter reader has those).
     if(subject.kind!=='vocabulary'||[...subject.text].length<2||seen.has(subject.id))return [];
     seen.add(subject.id);
-    const context=Object.hasOwn(WORD_CONTEXTS,subject.text)?WORD_CONTEXTS[subject.text]:undefined,alternatives=readings.get(subject.text);
+    const context=Object.hasOwn(contexts,subject.text)?contexts[subject.text]:undefined,alternatives=readings.get(subject.text);
     if(!context||alternatives?.size!==1)return [];
     const reading=[...alternatives][0],parts=context[0].split(subject.text);
     if(!/^[ぁ-ゖーゝゞ]+$/u.test(reading)||parts.length!==2||/\p{Script=Han}/u.test(parts.join(''))||!context[1].trim())return [];

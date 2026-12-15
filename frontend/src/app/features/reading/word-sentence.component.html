@@ -1,6 +1,6 @@
 <section class="word-sentence">
   <header><span class="eyebrow">Connect a word to its sentence</span><h1>Word-in-sentence practice</h1>
-    <p>Read the highlighted whole word in an existing authored example. Extra practice keeps stages, review dates, saved history and quest credit unchanged.</p>
+    <p>Practise the highlighted word’s reading in a short sentence. Extra practice leaves your scheduled progress unchanged.</p>
     <button type="button" (click)="leave.emit()">Return to study</button>
   </header>
   <ng-container *ngIf="practice.snapshot() as list; else loading">
@@ -21,19 +21,19 @@
         </form>
         <section *ngIf="round.result as result">
           <h2 #feedbackHeading tabindex="-1">{{result.answer.status==='correct'?'Correct word reading':'Study this word reading'}}</h2>
-          <p>{{result.answer.message}}</p><p>{{result.supported?'In-round help was opened before this answer.':'No in-round help was opened before this answer.'}}</p>
+          <p *ngIf="result.answer.status==='incorrect'">{{result.answer.message}}</p><p>{{result.supported?'In-round help was opened before this answer.':'No in-round help was opened before this answer.'}}</p>
           <p>Whole-word reading: <strong lang="ja">{{round.word.reading}}</strong> · {{round.word.subject.meaning}}</p><p>{{round.word.translation}}</p>
           <app-word-audio [wordId]="round.word.subject.id" [text]="round.word.subject.text" [readings]="round.word.reading"></app-word-audio>
-          <button type="button" (click)="lookup()">Explore this word</button><button type="button" (click)="finish()">Finish word practice</button>
+          <div class="actions"><button type="button" (click)="lookup()">Explore this word</button><button type="button" (click)="finish()">Finish word practice</button></div>
         </section>
         <div class="actions"><button type="button" (click)="leave.emit()">Pause word practice</button><button *ngIf="!round.result" type="button" (click)="finish()">Finish without answering</button></div>
       </article>
-      <ng-template #complete><article *ngIf="practice.summary as summary" aria-label="Word sentence summary"><h2 #summaryHeading tabindex="-1">Word practice complete for now</h2><p>{{summary.answered}} answered · {{summary.correct}} correct · {{summary.supported}} answers with in-round help · {{summary.unanswered}} unanswered.</p><p>This round stays in the tab and closes on reload. Saved learning progress is unchanged.</p><div class="actions"><button type="button" (click)="restart()">Repeat this word sentence</button><button type="button" (click)="chooseAnother()">Choose another word</button><button type="button" (click)="leave.emit()">Return to study</button></div></article></ng-template>
+      <ng-template #complete><article *ngIf="practice.summary as summary" aria-label="Word sentence summary"><h2 #summaryHeading tabindex="-1">Word practice complete for now</h2><p>{{summary.answered}} answered · {{summary.correct}} correct · {{summary.supported}} {{summary.supported===1?'answer':'answers'}} with in-round help · {{summary.unanswered}} unanswered.</p><p>This round stays in the tab and closes on reload. Saved learning progress is unchanged.</p><div class="actions"><button type="button" (click)="restart()">Repeat this word sentence</button><button type="button" (click)="chooseAnother()">Choose another word</button><button type="button" (click)="leave.emit()">Return to study</button></div></article></ng-template>
     </ng-container>
     <ng-template #picker>
-      <section class="picker" aria-label="Choose a sentence word"><h2>Choose a word</h2><p>{{list.total}} eligible multi-character words have authored examples with a single catalog reading and no extra kanji outside the target. Words can be practised before introduction; this does not start their review clocks.</p>
+      <section class="picker" aria-label="Choose a sentence word"><h2>Choose a word</h2><p>{{list.total}} words have sentence practice available. Pick a familiar word or explore a new one; practice does not introduce items or change their review dates.</p>
         <label for="sentence-query">Find a sentence word</label><input id="sentence-query" [(ngModel)]="practice.query" (ngModelChange)="practice.changed()" placeholder="Word, English meaning or kana" maxlength="200">
-        <p role="status">{{list.matched}} matching words.</p><p *ngIf="!list.total">No eligible word sentences are available in this catalog.</p><p *ngIf="list.total&&!list.matched">No words match your search.</p>
+        <p role="status">{{list.matched}} matching {{list.matched===1?'word':'words'}}.</p><p *ngIf="!list.total">No eligible word sentences are available in this catalog.</p><p *ngIf="list.total&&!list.matched">No words match your search.</p>
         <ul><li *ngFor="let word of list.words;trackBy:track"><span lang="ja">{{word.subject.text}}</span><p>{{word.subject.meaning}}</p><button type="button" (click)="begin(word.subject.id)">Practise sentence with {{word.subject.text}}</button></li></ul>
         <button *ngIf="list.words.length<list.matched" type="button" (click)="practice.limit=practice.limit+12">Show 12 more words</button>
       </section>
