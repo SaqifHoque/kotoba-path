@@ -107,3 +107,5 @@ Use [My memory aids](memory-library.md) in Library to find saved notes/synonyms 
 Supported kanji now link to [side-by-side comparison](kanji-comparison.md), preserving the original study return path and saved progress.
 
 The explorer’s [subject study record](subject-study-record.md) shows independent skill evidence and opens an exact-subject queue, keeping identically written kanji and words separate.
+
+[Word-in-sentence practice](word-sentence-practice.md) adds extra recall for eligible catalog words using existing authored examples, with explicit help evidence and transient results.

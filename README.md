@@ -159,3 +159,5 @@ Reading answers support optional [romaji-to-kana conversion](docs/kana-input.md)
 Inspect due and upcoming typed questions in the [review queue preview](docs/review-queue.md), then start a subject/skill-scoped batch of due work.
 
 Inspect each item’s [study record](docs/subject-study-record.md) in the explorer: separate meaning/reading stages, dates, saved checks and an exact-subject queue link.
+
+Use [word-in-sentence practice](docs/word-sentence-practice.md) for typed whole-word recall in existing authored examples, with optional help and no scheduled-progress changes.

@@ -1,3 +1,5 @@
+import { WordSentenceComponent } from './features/reading/word-sentence.component';
+import { WordSentenceService } from './features/reading/word-sentence.service';
 import { ReviewQueueComponent } from './features/reviews/review-queue.component';
 import { ReviewQueueService } from './features/reviews/review-queue.service';
 import { KanjiComparisonComponent } from './features/associations/kanji-comparison.component';
@@ -37,10 +39,12 @@ import { EncyclopediaComponent } from './features/encyclopedia/encyclopedia.comp
 import { ForgeComponent } from './features/forge/forge.component';
 
 @Component({selector: 'app-root', standalone: true,
-  imports: [ReviewQueueComponent, KanjiComparisonComponent, TroubleSpotsComponent, MistakePracticeComponent, MemoryLibraryComponent, ReadingPracticeComponent, ReviewSessionComponent, AssociationExplorerComponent, GuidedLessonComponent, StudyHubComponent, SaveStatusComponent, SettingsComponent, StudyHomeComponent, ReviewHistoryComponent, NgIf, KanjiPathComponent, EncyclopediaComponent, ForgeComponent],
+  imports: [WordSentenceComponent, ReviewQueueComponent, KanjiComparisonComponent, TroubleSpotsComponent, MistakePracticeComponent, MemoryLibraryComponent, ReadingPracticeComponent, ReviewSessionComponent, AssociationExplorerComponent, GuidedLessonComponent, StudyHubComponent, SaveStatusComponent, SettingsComponent, StudyHomeComponent, ReviewHistoryComponent, NgIf, KanjiPathComponent, EncyclopediaComponent, ForgeComponent],
   templateUrl: './app.component.html', styleUrls: ['./app.component.scss']})
 export class AppComponent implements OnInit, OnDestroy {
   readonly demoMode = DEMO_MODE;
+  wordSentenceReturn: StudyView='library';
+  private wordSentenceExplorer?: {id:string;returnView:StudyView};
   typedReviewReturn: 'reviews'|'review-queue'='reviews';
   comparisonReturn: StudyView = 'library';
   private comparisonExplorer?: {id:string;returnView:StudyView};
@@ -52,15 +56,15 @@ export class AppComponent implements OnInit, OnDestroy {
   @ViewChild(ForgeComponent) private forge?: ForgeComponent;
   private lastSessionView: OpenSession['view']|null = null;
   cards: KanjiCard[] = []; loading = true; error = ''; launch: StudyLaunch | null = null;
-  readonly titles: Record<StudyView, string> = {'review-queue':'Typed review queue','kanji-comparison':'Compare similar kanji','trouble-spots':'Trouble spots','mistake-practice':'Mistake practice','memory-library':'My memory aids','reading-practice':'Reading practice','typed-review':'Scheduled typed review',associations:'Kanji & word explorer',guided:'Guided chapter',home:'Your study day',learn:'Your kanji journey',forge:'Kanji Forge',catalog:'Visual reference',history:'Review history',settings:'Profile',learning:'Learn',reviews:'Review',library:'Library'};
-  readonly subtitles: Record<StudyView, string> = {'review-queue':'Preview · choose · recall','kanji-comparison':'Notice · compare · connect','trouble-spots':'Notice · connect · practise','mistake-practice':'Retry · understand · remember','memory-library':'My memory aids','reading-practice':'Reading practice','typed-review':'Recall · feedback · next review',associations:'Shapes · kanji · words',guided:'Study · recall · remember',home:'A clear next step',learn:'Learn · recall · repeat',forge:'Learn · temper · master',catalog:'Reading encyclopedia',history:'Your saved attempts',settings:'Account · data & privacy',learning:'Your next lesson',reviews:'Strengthen what you know',library:'Explore Japanese'};
+  readonly titles: Record<StudyView, string> = {'word-sentence':'Words in sentences','review-queue':'Typed review queue','kanji-comparison':'Compare similar kanji','trouble-spots':'Trouble spots','mistake-practice':'Mistake practice','memory-library':'My memory aids','reading-practice':'Reading practice','typed-review':'Scheduled typed review',associations:'Kanji & word explorer',guided:'Guided chapter',home:'Your study day',learn:'Your kanji journey',forge:'Kanji Forge',catalog:'Visual reference',history:'Review history',settings:'Profile',learning:'Learn',reviews:'Review',library:'Library'};
+  readonly subtitles: Record<StudyView, string> = {'word-sentence':'Read · recall · understand','review-queue':'Preview · choose · recall','kanji-comparison':'Notice · compare · connect','trouble-spots':'Notice · connect · practise','mistake-practice':'Retry · understand · remember','memory-library':'My memory aids','reading-practice':'Reading practice','typed-review':'Recall · feedback · next review',associations:'Shapes · kanji · words',guided:'Study · recall · remember',home:'A clear next step',learn:'Learn · recall · repeat',forge:'Learn · temper · master',catalog:'Reading encyclopedia',history:'Your saved attempts',settings:'Account · data & privacy',learning:'Your next lesson',reviews:'Strengthen what you know',library:'Explore Japanese'};
   @ViewChild('mainContent') private content?: ElementRef<HTMLElement>;
   @ViewChild('menuToggle') private menuToggle?: ElementRef<HTMLButtonElement>;
   private readonly media=window.matchMedia('(max-width:850px)');
   compactNavigation=this.media.matches;
   private readonly navChanged=()=>{this.compactNavigation=this.media.matches;this.menuOpen=false;};
   private nextLaunch = 0; private subscription?: Subscription;
-  constructor(private readonly queue: ReviewQueueService, private readonly comparison: KanjiComparisonService, private readonly troubleSpots: TroubleSpotsService, public readonly mistakePractice: MistakePracticeService, private readonly memoryLibrary: MemoryLibraryService, private readonly memory: PersonalMemoryService, private readonly chapterProgress: ChapterProgressService, public readonly reading: ReadingPracticeService, private readonly audio: WordAudioService, public readonly reviews: ReviewSessionService, public readonly lessons: GuidedLessonService, public readonly account: AccountService, private readonly catalog: StudyCatalogService) {}
+  constructor(private readonly wordSentences: WordSentenceService, private readonly queue: ReviewQueueService, private readonly comparison: KanjiComparisonService, private readonly troubleSpots: TroubleSpotsService, public readonly mistakePractice: MistakePracticeService, private readonly memoryLibrary: MemoryLibraryService, private readonly memory: PersonalMemoryService, private readonly chapterProgress: ChapterProgressService, public readonly reading: ReadingPracticeService, private readonly audio: WordAudioService, public readonly reviews: ReviewSessionService, public readonly lessons: GuidedLessonService, public readonly account: AccountService, private readonly catalog: StudyCatalogService) {}
   ngOnInit(): void { this.media.addEventListener('change',this.navChanged);this.loadCatalog(); }
   loadCatalog(): void {
     this.loading = true; this.error = ''; this.subscription?.unsubscribe();
@@ -107,6 +111,21 @@ export class AppComponent implements OnInit, OnDestroy {
     this.typedReviewReturn='reviews';
     this.lastSessionView = 'typed-review'; this.navigate('typed-review');
   }
+  openWordSentence(id?: string): void {
+    if(!this.wordSentences.snapshot()||(id&&!this.wordSentences.begin(id)))return;
+    const ownExplorer=this.view==='associations'&&this.associationReturn==='word-sentence';
+    if(this.view!=='word-sentence'&&!ownExplorer){
+      this.wordSentenceReturn=this.view;
+      this.wordSentenceExplorer=this.view==='associations'?{id:this.associationId,returnView:this.associationReturn}:undefined;
+    }
+    this.lastSessionView='word-sentence';this.navigate('word-sentence');
+  }
+  returnFromWordSentence(): void {
+    this.navigate(this.wordSentenceReturn);
+    if(this.wordSentenceReturn==='associations'&&this.wordSentenceExplorer){
+      this.associationId=this.wordSentenceExplorer.id;this.associationReturn=this.wordSentenceExplorer.returnView;
+    }
+  }
   openSubjectQueue(id: string): void {
     if(this.queue.focusSubject(id))this.navigate('review-queue');
   }
@@ -134,6 +153,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
   explore(id: string): void { this.associationId = id; this.navigate('associations'); }
   get associationReturnLabel(): string {
+    if (this.associationReturn === 'word-sentence') return 'Return to word sentence';
     if (this.associationReturn === 'review-queue') return 'Return to queue preview';
     if (this.associationReturn === 'kanji-comparison') return 'Return to kanji comparison';
     if (this.associationReturn === 'trouble-spots') return 'Return to trouble spots';
@@ -160,12 +180,12 @@ export class AppComponent implements OnInit, OnDestroy {
     this.lastSessionView = 'guided';
     this.navigate('guided');
   }
-  get openSessions(): OpenSession[] { return [this.path?.openSession,this.forge?.openSession,this.lessons.openSession,this.reviews.openSession,this.reading.openSession,this.mistakePractice.openSession].filter((s):s is OpenSession=>!!s); }
+  get openSessions(): OpenSession[] { return [this.wordSentences.openSession,this.path?.openSession,this.forge?.openSession,this.lessons.openSession,this.reviews.openSession,this.reading.openSession,this.mistakePractice.openSession].filter((s):s is OpenSession=>!!s); }
   get currentSession(): OpenSession | null { return this.openSessions.find(s=>s.view===this.lastSessionView)??this.openSessions[0]??null; }
   resume(session: OpenSession): void {
     this.navigate(session.view);this.section=session.review?'reviews':'learning';this.lastSessionView=session.view;
   }
-  resetSessions(): void { this.queue.reset();this.typedReviewReturn='reviews';this.comparison.reset();this.comparisonExplorer=undefined;this.comparisonReturn='library';this.troubleSpots.reset();this.mistakePractice.clear();this.memoryLibrary.reset();this.memory.clear();this.audio.stop();this.reading.clear();this.reviews.clear();this.lessons.clear();this.pathVisited=false;this.forgeVisited=false;this.launch=null;this.lastSessionView=null; }
+  resetSessions(): void { this.wordSentences.clear();this.wordSentenceReturn='library';this.wordSentenceExplorer=undefined;this.queue.reset();this.typedReviewReturn='reviews';this.comparison.reset();this.comparisonExplorer=undefined;this.comparisonReturn='library';this.troubleSpots.reset();this.mistakePractice.clear();this.memoryLibrary.reset();this.memory.clear();this.audio.stop();this.reading.clear();this.reviews.clear();this.lessons.clear();this.pathVisited=false;this.forgeVisited=false;this.launch=null;this.lastSessionView=null; }
   launched(id: number): void { if (this.launch?.id === id) this.launch = null; }
   toggleNavigation(): void { this.menuOpen=!this.menuOpen; }
   @HostListener('document:keydown.escape') closeNavigation(): void {

@@ -77,3 +77,5 @@ translation, feedback focus, keyboard answers, pause/resume, word lookup return,
 guided-step preservation, early finish, reload and 390px layout. Compare local
 storage before/after, including an existing pending history event. No backend or
 database changes are needed for this feature.
+
+[Word-in-sentence practice](word-sentence-practice.md) adds extra recall for eligible catalog words using existing authored examples, with explicit help evidence and transient results.

@@ -17,6 +17,7 @@ import { DEMO_MODE } from '../../demo-mode';
   templateUrl:'./study-hub.component.html',styleUrls:['./study-hub.component.scss']})
 export class StudyHubComponent implements OnInit, OnChanges, OnDestroy {
   @Output() chapterReviews = new EventEmitter<void>();
+  @Output() wordSentences = new EventEmitter<void>();
   @Output() readingPractice = new EventEmitter<void>();
   @Output() sentencePractice = new EventEmitter<string>();
   reviewLimit = 20;
