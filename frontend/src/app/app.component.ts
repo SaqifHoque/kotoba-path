@@ -107,6 +107,9 @@ export class AppComponent implements OnInit, OnDestroy {
     this.typedReviewReturn='reviews';
     this.lastSessionView = 'typed-review'; this.navigate('typed-review');
   }
+  openSubjectQueue(id: string): void {
+    if(this.queue.focusSubject(id))this.navigate('review-queue');
+  }
   startQueueReviews(): void {
     const scope=this.queue.scopeForBatch();
     if(!scope)return;

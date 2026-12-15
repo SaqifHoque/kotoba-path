@@ -105,3 +105,5 @@ The explorer now offers explicit [personal memory-aid editing](explorer-memory-a
 Use [My memory aids](memory-library.md) in Library to find saved notes/synonyms and return from the explorer with collection filters intact.
 
 Supported kanji now link to [side-by-side comparison](kanji-comparison.md), preserving the original study return path and saved progress.
+
+The explorer’s [subject study record](subject-study-record.md) shows independent skill evidence and opens an exact-subject queue, keeping identically written kanji and words separate.

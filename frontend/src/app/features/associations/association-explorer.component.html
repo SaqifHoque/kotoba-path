@@ -19,13 +19,13 @@
         <p *ngIf="d.subject.readings.length"><strong>{{d.subject.kind==='vocabulary'?'Whole-word reading':'Typed-review reading'}}:</strong> <span lang="ja">{{d.subject.readings.join(' · ')}}</span></p>
         <p *ngIf="d.subject.otherReadings?.length"><strong>Other listed readings:</strong> <span lang="ja">{{d.subject.otherReadings?.join(' · ')}}</span></p>
         <app-word-audio *ngIf="d.subject.kind==='vocabulary'" [wordId]="d.subject.id" [text]="d.subject.text" [readings]="d.subject.readings"></app-word-audio>
-        <p class="note">Typed study: {{introduced?stage:'Not introduced'}}.</p>
         <p *ngIf="chapterKanji as item">{{item.memory}}</p>
         <ng-container *ngIf="chapterWord as word; else catalogHint"><p>{{word.readingNote}}</p><blockquote><p lang="ja">{{word.sentence.text}}</p><p lang="ja" class="note">{{word.sentence.reading}}</p><p>{{word.sentence.meaning}}</p><p class="note">{{word.sentence.note}}</p></blockquote></ng-container>
         <ng-template #catalogHint><p *ngIf="!chapterKanji">{{d.subject.hint}}</p></ng-template>
         <p *ngIf="note" class="personal-note"><strong>Your memory note:</strong> {{note}}</p>
         <p *ngIf="synonyms.length"><strong>Your meaning synonyms:</strong> {{synonyms.join(' · ')}}</p>
         <button *ngIf="comparison.canCompare(d.subject.id)" type="button" (click)="compare.emit(d.subject.id)">Compare similar kanji</button>
+        <app-subject-study-record [subjectId]="d.subject.id" (schedule)="schedule.emit($event)"></app-subject-study-record>
         <app-personal-memory-editor [subjectId]="d.subject.id"></app-personal-memory-editor>
       </article>
       <section *ngIf="d.subject.kind==='kanji'" aria-labelledby="components-title">

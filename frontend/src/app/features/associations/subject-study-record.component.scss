@@ -1,0 +1,11 @@
+:host { display:block; }
+.study-record { border:1px solid #d0dbd1; border-radius:.75rem; padding:1rem; margin:1rem 0; background:#fcfdf9; }
+.tracks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+article { border:1px solid #d0dbd1; border-radius:.5rem; padding:1rem; }
+h3,h4 { line-height:1.4; }
+h4 { margin:.25rem 0; font-size:1rem; }
+p { line-height:1.6; overflow-wrap:anywhere; }
+.note { font-size:.85rem; }
+button { font:inherit; min-height:44px; max-width:100%; border:1px solid #789280; border-radius:.5rem; padding:.65rem .8rem; background:white; color:#223c31; cursor:pointer; }
+button:focus-visible { outline:3px solid #9b6500; outline-offset:3px; }
+@media(max-width:600px) { .tracks { grid-template-columns:1fr; } }

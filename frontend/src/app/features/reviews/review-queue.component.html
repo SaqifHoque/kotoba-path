@@ -4,6 +4,7 @@
     <button type="button" (click)="leave.emit()">Return to Review</button>
   </header>
   <ng-container *ngIf="queue.snapshot(now) as list; else loading">
+    <section *ngIf="list.subject as subject" class="subject-focus" aria-label="Selected subject"><p>Showing only <strong lang="ja">{{subject.text}}</strong> · {{subject.kind==='vocabulary'?'Word':subject.kind==='radical'?'Dictionary radical':'Kanji'}}. Other queue filters still apply.</p><button type="button" (click)="queue.clearSubject()">Show all subjects</button></section>
     <form class="filters" (submit)="$event.preventDefault()" aria-label="Filter typed review queue">
       <label for="queue-query">Find a subject</label><input id="queue-query" name="query" [(ngModel)]="queue.filters.query" (ngModelChange)="queue.changed()" placeholder="Character, meaning or kana reading" maxlength="200">
       <div class="filter-options">
@@ -22,7 +23,7 @@
     </section>
     <p *ngIf="queue.notice" role="status">{{queue.notice}}</p>
     <p class="note">Meaning and reading count separately. Burned skills are excluded. Dates use this device’s time zone and refresh about every ten seconds. This preview shows shapes, skills and schedules; opening an item in the explorer shows its learning support.</p>
-    <section *ngIf="!list.total" class="empty"><h2>No typed reviews scheduled yet</h2><p>Introduce subjects through the typed course or guided chapter to start their review clocks.</p></section>
+    <section *ngIf="!list.total" class="empty"><h2>No active typed reviews</h2><p>Introduced, non-Burned skills appear here when they have a scheduled date. Return to Learn when you are ready for new subjects.</p></section>
     <section *ngIf="list.total&&!list.matched" class="empty"><h2>No questions match these filters</h2><p>Try another item type, skill or schedule window.</p><button type="button" (click)="queue.clearFilters()">Show due questions</button></section>
     <ol class="items" aria-label="Scheduled typed questions">
       <li *ngFor="let item of list.items;trackBy:track" [id]="'queue-'+track(0,item)" tabindex="-1">
